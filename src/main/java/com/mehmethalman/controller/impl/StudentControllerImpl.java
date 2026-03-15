@@ -28,9 +28,10 @@ public class StudentControllerImpl implements IStudentController {
         return studentServices.getAllStudents();
     }
 
+
     @GetMapping(path = "/list/{id}")
     @Override
-    public DtoStudent getStuById(@PathVariable(name = "id") Integer id) {
+    public DtoStudent getStudentById(@PathVariable(name = "id") Integer id) {
         return studentServices.getStudentById(id);
     }
 

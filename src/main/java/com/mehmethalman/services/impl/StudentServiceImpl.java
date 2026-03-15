@@ -1,7 +1,9 @@
 package com.mehmethalman.services.impl;
 
+import com.mehmethalman.dto.DtoCourse;
 import com.mehmethalman.dto.DtoStudent;
 import com.mehmethalman.dto.DtoStudentIU;
+import com.mehmethalman.entites.Course;
 import com.mehmethalman.entites.Student;
 import com.mehmethalman.repository.StudentRepository;
 import com.mehmethalman.services.IStudentServices;
@@ -15,7 +17,6 @@ import java.util.Optional;
 
 @Service
 public class StudentServiceImpl implements IStudentServices {
-
     @Autowired
     private StudentRepository studentRepository;
 
@@ -63,9 +64,18 @@ public class StudentServiceImpl implements IStudentServices {
     public DtoStudent getStudentById(Integer id) {
         DtoStudent dtoStudent = new DtoStudent();
         Optional<Student> optionalStudent = studentRepository.findById(id);
-        if (optionalStudent.isPresent()){
-             Student dbStudent = optionalStudent.get();
-             BeanUtils.copyProperties(dbStudent, dtoStudent);
+        if (optionalStudent.isEmpty()){
+            return null;
+        }
+        Student dbStudent = optionalStudent.get();
+        BeanUtils.copyProperties(dbStudent,dtoStudent);
+
+        if (dbStudent.getCourse()!=null && !dbStudent.getCourse().isEmpty()){
+            for (Course course : dbStudent.getCourse()){
+                DtoCourse dtoCourse = new DtoCourse();
+                BeanUtils.copyProperties(course, dtoCourse);
+                dtoStudent.getCourses().add(dtoCourse);
+            }
         }
         return dtoStudent;
     }
