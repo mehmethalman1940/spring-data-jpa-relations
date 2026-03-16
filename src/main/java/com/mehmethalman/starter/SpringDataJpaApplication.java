@@ -2,14 +2,18 @@ package com.mehmethalman.starter;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.PropertySource;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @EntityScan(basePackages = {"com.mehmethalman"})
 @ComponentScan(basePackages = {"com.mehmethalman"})
 @EnableJpaRepositories(basePackages = {"com.mehmethalman"}  )
 @SpringBootApplication
+@PropertySource("classpath:app.properties")
+@EnableConfigurationProperties
 public class SpringDataJpaApplication {
 
     public static void main(String[] args) {
